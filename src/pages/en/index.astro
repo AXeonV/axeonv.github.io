@@ -6,6 +6,10 @@ import { Image } from 'astro:assets';
 import portrait from '../../assets/portrait1.jpg';
 const toc = [
  { id: 'about-me', label: 'About Me' },
+ { id: 'competitions', label: 'Competitions', depth: 3 },
+ { id: 'projects', label: 'Projects', depth: 3 },
+ { id: 'internship', label: 'Internship', depth: 3 },
+ { id: 'research', label: 'Research', depth: 3 },
  { id: 'publications', label: 'Publications' },
  { id: 'conference-journal', label: 'Conference & Journal', depth: 3 },
  { id: 'preprint', label: 'Preprint', depth: 3 },
@@ -20,12 +24,17 @@ const toc = [
  <h2 id="about-me">About Me <a class="header-anchor" href="#about-me" aria-label="Link to About Me">​</a></h2>
  <p>I am an undergraduate in the 2025 cohort at the School of Microelectronics, <strong>Southern University of Science and Technology (SUSTech)</strong>.</p>
  <p>My interests focus on <strong title="Computer Science">CS</strong>, <strong title="Microelectronics">MicroE</strong>, and <strong title="Artificial Intelligence">AI</strong>. Recently, I have been interested in CAE (computer-aided engineering), game science, and world models.</p>
- <ol>
-  <li><p><strong>Competitions:</strong> During secondary school, I participated in NOIP informatics competitions and won provincial first prizes multiple times, building a foundation in algorithms and programming. In my first year at university, I represented the Liii STEM team and <a href="/certificates/cer_hxla_ai_agent.pdf" target="_blank" rel="noopener noreferrer" title="View competition certificate (PDF)">won the AI Agent track</a> at the Guangdong provincial competition of the 21st Cross-Strait, Hong Kong and Macao University Student Computer Innovation Competition in 2026.</p></li>
-  <li><p><strong>Open source:</strong> As a core developer, I contribute code to <a href="https://github.com/MoganLab/mogan" target="_blank" rel="noopener noreferrer">Mogan</a> (a <a href="https://gitee.com/MoganLab/mogan" target="_blank" rel="noopener noreferrer">Gitee GVP Most Valuable Open Source Project</a> and a cross-platform structured scientific writing suite based on GNU TeXmacs), gaining experience in reading large codebases, debugging complex systems, version control, and teamwork.</p></li>
-  <li><p><strong>Internship:</strong> In summer 2026, I participated in <a href="https://summerofcode.withgoogle.com/" target="_blank" rel="noopener noreferrer">Google Summer of Code</a> (<a href="/certificates/cer_GSOC.pdf" target="_blank" rel="noopener noreferrer" title="View GSoC certificate (PDF)">Certification</a>), primarily developing the plugin system.</p></li>
-  <li><p><strong>Research:</strong> I completed <a href="https://arxiv.org/abs/2603.02873" target="_blank" rel="noopener noreferrer">.tmu: A Low-Entropy Tree-Structured Representation for LLM-Assisted Scientific Writing</a> as first author. The paper has been accepted to EMNLP.</p></li>
- </ol>
+ <h3 id="competitions">Competitions <a class="header-anchor" href="#competitions" aria-label="Link to Competitions">​</a></h3>
+ <p>During secondary school, I participated in NOIP informatics competitions and won provincial first prizes multiple times, building a foundation in algorithms and programming.</p>
+ <p>In my first year at university, I represented the Liii STEM team and <a href="/certificates/cer_hxla_ai_agent.pdf" target="_blank" rel="noopener noreferrer" title="View competition certificate (PDF)">won the AI Agent track</a> at the Guangdong provincial competition of the 21st Cross-Strait, Hong Kong and Macao University Student Computer Innovation Competition in 2026.</p>
+ <h3 id="projects">Projects <a class="header-anchor" href="#projects" aria-label="Link to Projects">​</a></h3>
+   <p>As a core developer, I contribute code to <a href="https://github.com/MoganLab/mogan" target="_blank" rel="noopener noreferrer">Mogan</a> (a <a href="https://gitee.com/MoganLab/mogan" target="_blank" rel="noopener noreferrer">Gitee GVP Most Valuable Open Source Project</a> and a cross-platform structured scientific writing suite based on GNU TeXmacs), gaining experience in reading large codebases, debugging complex systems, version control, and teamwork.</p>
+   <p>Junqi AI (<a href="https://github.com/JimZhouZZY/DeepJunqi" target="_blank" rel="noopener noreferrer">DeepJunqi</a>): I collaborated on Transformer-based deployment and move-selection networks inspired by <a href="https://www.nature.com/articles/s41586-026-11036-y" target="_blank" rel="noopener noreferrer">Ataraxos</a> and <a href="https://www.science.org/doi/10.1126/science.add4679" target="_blank" rel="noopener noreferrer">DeepNash</a>. With over 100 million self-play games on a cluster of eight A100 GPUs, the system can compete against strong human players without test-time search.</p>
+ <h3 id="internship">Internship <a class="header-anchor" href="#internship" aria-label="Link to Internship">​</a></h3>
+ <p>In summer 2026, I participated in <a href="https://summerofcode.withgoogle.com/" target="_blank" rel="noopener noreferrer">Google Summer of Code</a> (<a href="/certificates/cer_GSOC.pdf" target="_blank" rel="noopener noreferrer" title="View GSoC certificate (PDF)">Certification</a>), primarily developing the plugin system.</p>
+ <h3 id="research">Research <a class="header-anchor" href="#research" aria-label="Link to Research">​</a></h3>
+   <p>I completed <a href="https://arxiv.org/abs/2603.02873" target="_blank" rel="noopener noreferrer"><strong>.tmu: A Low-Entropy Tree-Structured Representation for LLM-Assisted Scientific Writing</strong></a> as first author. The paper has been accepted to EMNLP.</p>
+   <p>I completed <a href="https://arxiv.org/abs/2611.21273" target="_blank" rel="noopener noreferrer"><strong>CAE-Bench: Benchmarking AI Agents for Reusable CAE Solver Development</strong></a> as co-first author.</p>
  <p>Email: <a href={`mailto:${EMAIL}`}>{EMAIL}</a><br/>GitHub: <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">github.com/AXeonV</a></p>
  <h2 id="publications">Publications <a class="header-anchor" href="#publications" aria-label="Link to Publications">​</a></h2>
  <Publications/>
