@@ -9,14 +9,21 @@ import { previewContents } from './project-preview.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const { projects } = JSON.parse(readFileSync(join(root, 'production/projects.json'), 'utf8'));
+const contributions = JSON.parse(readFileSync(join(root, 'production/contributed-projects.json'), 'utf8'));
+const gallery = [...projects, ...contributions];
 const git = (directory, ...args) => execFileSync('git', ['-C', directory, ...args], { encoding: 'utf8' }).trim();
 const digest = (file) => createHash('sha256').update(readFileSync(file)).digest('hex');
 let h5 = 0;
+const externalViews = projects.filter((project) => typeof project.webView === 'string');
 for (const project of projects) {
   const url = new URL(project.repo);
   assert.equal(url.hostname, 'github.com');
   assert.equal(url.pathname.split('/')[1].toLowerCase(), 'axeonv');
   if (project.webView === false) assert.equal(project.entry, null, `${project.name}: Web View is disabled`);
+  if (typeof project.webView === 'string') {
+    assert.equal(new URL(project.webView).protocol, 'https:', `${project.name}: external Web View URL`);
+    assert.equal(project.entry, null, `${project.name}: external Web View has no local entry`);
+  }
   if (project.directory) {
     const directory = join(root, project.directory);
     assert.equal(git(directory, 'rev-parse', 'HEAD'), project.commit, `${project.name}: replica version`);
@@ -56,11 +63,13 @@ for (const locale of ['zh', 'en']) {
   const page = join(root, 'dist', locale, 'gallery/index.html');
   if (existsSync(page)) {
     const html = readFileSync(page, 'utf8');
-    assert.equal((html.match(/data-project-view(?:\s|=|>)/g) || []).length, h5, `${locale}: Web View buttons`);
-    for (const project of projects) assert(html.includes(`href="${project.repo}"`), `${locale}: missing ${project.name}`);
+    assert.equal((html.match(/data-project-view(?:\s|=|>)/g) || []).length, h5 + externalViews.length, `${locale}: Web View buttons`);
+    for (const project of externalViews) assert(html.includes(`href="${project.webView}" data-project-view`), `${locale}: missing ${project.name} external Web View`);
+    assert.equal((html.match(/data-project-index=/g) || []).length, gallery.length, `${locale}: project stars`);
+    for (const project of gallery) assert(html.includes(`href="${project.repo}"`), `${locale}: missing ${project.name}`);
   }
 }
-console.log(`Checked ${projects.length} public project links, ${projects.filter((project) => project.directory).length} pinned Git replicas, and ${h5} prepared H5 entries (bundled or byte-identical). No Git metadata is published.`);
+console.log(`Checked ${gallery.length} project links, ${projects.filter((project) => project.directory).length} pinned Git replicas, and ${h5} prepared H5 entries (bundled or byte-identical). No Git metadata is published.`);
 if (process.argv.includes('--remote')) {
   const replicas = projects.filter((project) => project.directory);
   const fields = replicas.map((project, index) => `r${index}:repository(owner:"AXeonV",name:${JSON.stringify(project.name)}){object(oid:${JSON.stringify(project.commit)}){oid}}`);

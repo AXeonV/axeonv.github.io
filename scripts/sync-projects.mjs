@@ -89,14 +89,14 @@ for (const repo of publicRepos) {
     git(root, 'add', '--', '.gitmodules');
     // The parent's gitlink records the exact version used for the next deployment.
     git(root, 'update-index', '--add', '--cacheinfo', `160000,${commit},${relative}`);
-    entry = metadataOnly || old?.webView === false ? null : selectProjectEntry(destination, repo.name, old?.entry);
+    entry = metadataOnly || old?.webView !== undefined ? null : selectProjectEntry(destination, repo.name, old?.entry);
   }
   projects.push({
     slug, name: repo.name, repo: repo.url, description: repo.description || '',
     language: repo.primaryLanguage?.name || (entry ? 'HTML' : 'Project'),
     localDirectory: source && !homepage ? basename(source) : null,
     directory: homepage ? null : relative, commit, entry, windowsMetadataOnly,
-    ...(old?.webView === false ? { webView: false } : {}),
+    ...(old?.webView !== undefined ? { webView: old.webView } : {}),
   });
 }
 // A source commit may exist locally before it is pushed. Retain such revisions as
@@ -128,6 +128,6 @@ for (let index = 0; index < replicas.length; index++) {
   }
 }
 writeFileSync(manifestPath, `${JSON.stringify({ owner, projects }, null, 2)}\n`);
-console.log(`Catalog: ${projects.length} public projects, ${projects.filter((project) => project.entry).length} Web Views; ${github.filter((repo) => repo.isPrivate).length} private repositories excluded.`);
+console.log(`Catalog: ${projects.length} public projects, ${projects.filter((project) => project.entry || project.webView).length} Web Views; ${github.filter((repo) => repo.isPrivate).length} private repositories excluded.`);
 if (pendingSources) console.log(`Commit changes in ${pendingSources} source repositories and run this command again to include those changes.`);
 await import('./prepare-projects.mjs');

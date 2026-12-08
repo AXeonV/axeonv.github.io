@@ -41,6 +41,19 @@
       "bundle": null
     },
     {
+      "slug": "armv3-project",
+      "name": "ARMv3-project",
+      "repo": "https://github.com/AXeonV/ARMv3-project",
+      "description": "final project for SME303",
+      "language": "Verilog",
+      "localDirectory": "ARMv3-project",
+      "directory": "production/repos/armv3-project",
+      "commit": "cb0058dd05b1a61f5a7893ce8b6d3c0b0c7988af",
+      "entry": null,
+      "windowsMetadataOnly": false,
+      "bundle": null
+    },
+    {
       "slug": "ascii",
       "name": "ascii",
       "repo": "https://github.com/AXeonV/ascii",
@@ -115,7 +128,7 @@
       "commit": "c92736b72adc55c5260b8806a686aee9016260b5",
       "entry": null,
       "windowsMetadataOnly": false,
-      "webView": false,
+      "webView": "https://cae-bench.github.io/",
       "bundle": null
     },
     {
@@ -510,6 +523,19 @@
       "bundle": null
     },
     {
+      "slug": "radar-project",
+      "name": "Radar-project",
+      "repo": "https://github.com/AXeonV/Radar-project",
+      "description": "final project for Signals and Systems Fall 2026",
+      "language": "MATLAB",
+      "localDirectory": "Radar-project",
+      "directory": "production/repos/radar-project",
+      "commit": "c85f26f18dffb85692828922966e19aafdeb220d",
+      "entry": null,
+      "windowsMetadataOnly": false,
+      "bundle": null
+    },
+    {
       "slug": "scissors",
       "name": "scissors",
       "repo": "https://github.com/AXeonV/scissors",
@@ -519,6 +545,19 @@
       "directory": "production/repos/scissors",
       "commit": "5619133c39abd6f1328c99424d602134b59204df",
       "entry": "index.html",
+      "windowsMetadataOnly": false,
+      "bundle": null
+    },
+    {
+      "slug": "sig-demo",
+      "name": "SIG-demo",
+      "repo": "https://github.com/AXeonV/SIG-demo",
+      "description": "code repo for Signals and Systems Fall 2026",
+      "language": "MATLAB",
+      "localDirectory": "SIG-demo",
+      "directory": "production/repos/sig-demo",
+      "commit": "92d222ea702b1800a6dfb986552a76099ac9c8b2",
+      "entry": null,
       "windowsMetadataOnly": false,
       "bundle": null
     },

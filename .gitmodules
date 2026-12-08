@@ -131,3 +131,12 @@
 [submodule "tau-vf-nn"]
 	path = production/repos/tau-vf-nn
 	url = https://github.com/AXeonV/tau-VF-NN.git
+[submodule "armv3-project"]
+	path = production/repos/armv3-project
+	url = https://github.com/AXeonV/ARMv3-project.git
+[submodule "radar-project"]
+	path = production/repos/radar-project
+	url = https://github.com/AXeonV/Radar-project.git
+[submodule "sig-demo"]
+	path = production/repos/sig-demo
+	url = https://github.com/AXeonV/SIG-demo.git

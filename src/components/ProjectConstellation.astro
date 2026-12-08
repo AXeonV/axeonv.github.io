@@ -1,16 +1,19 @@
 ---
 import catalog from '../../production/projects.json';
+import contributions from '../../production/contributed-projects.json';
 import { existsSync } from 'node:fs';
 import { localeFromPath } from '../lib/i18n';
 import { projectColor } from '../lib/gallery/project-colors.js';
 const zh = localeFromPath(Astro.url.pathname) === 'zh';
 // Local builds can be tried in Gallery before their source repository is committed.
-const projects = catalog.projects.map((project) => {
- const preview = project.webView !== false && import.meta.env.DEV && existsSync(new URL(`../../public/previews/${project.slug}/index.html`, import.meta.url));
- const view = project.webView === false ? null : preview ? `/previews/${project.slug}/index.html`
+const ownedProjects = catalog.projects.map((project) => {
+ if (project.webView !== undefined) return { ...project, view: project.webView || null };
+ const preview = import.meta.env.DEV && existsSync(new URL(`../../public/previews/${project.slug}/index.html`, import.meta.url));
+ const view = preview ? `/previews/${project.slug}/index.html`
   : project.entry ? `/projects/${project.slug}/${project.entry.split('/').map(encodeURIComponent).join('/')}` : null;
  return { ...project, view };
 });
+const projects = [...ownedProjects, ...contributions.map((project) => ({ ...project, view: null }))];
 ---
 <div class="project-constellation" aria-label={zh ? '项目星图' : 'Project constellation'} hidden>
  {projects.map((project, index) => (
